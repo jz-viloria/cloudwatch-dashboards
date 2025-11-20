@@ -1,0 +1,303 @@
+{
+    "widgets": [
+        {
+            "type": "text",
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 1,
+            "properties": {
+                "markdown": "# Rails Memory Comparison — Before vs After YJIT"
+            }
+        },
+        {
+            "type": "text",
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1,
+            "properties": {
+                "markdown": "## BEFORE YJIT"
+            }
+        },
+        {
+            "type": "text",
+            "x": 12,
+            "y": 1,
+            "width": 12,
+            "height": 1,
+            "properties": {
+                "markdown": "## AFTER YJIT"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 2,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Utilized (MB) — BEFORE YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}" ]
+                ],
+                "period": 60,
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "MB",
+                        "min": 0
+                    }
+                },
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 10,
+            "y": 2,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Utilized",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 12,
+            "y": 2,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Utilized (MB) — AFTER YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}" ]
+                ],
+                "period": 60,
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "MB",
+                        "min": 0
+                    }
+                },
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 22,
+            "y": 2,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Utilized",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 7,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Reserved (MB) — BEFORE YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}" ]
+                ],
+                "period": 60,
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "MB",
+                        "min": 0
+                    }
+                },
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 10,
+            "y": 7,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Reserved",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 12,
+            "y": 7,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Reserved (MB) — AFTER YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}" ]
+                ],
+                "period": 60,
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "MB",
+                        "min": 0
+                    }
+                },
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 22,
+            "y": 7,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Reserved",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 12,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Utilization % — BEFORE YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "util_before", "stat": "Average", "visible": false } ],
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "res_before", "stat": "Average", "visible": false } ],
+                    [ { "expression": "util_before/res_before*100", "label": "Memory Utilization (%)", "stat": "Average" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "%",
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                "period": 60,
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 10,
+            "y": 12,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Utilization",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "util", "stat": "Average", "visible": false } ],
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "res", "stat": "Average", "visible": false } ],
+                    [ { "expression": "util/res*100", "label": "Memory Utilization (%)", "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${before_start}",
+                "end": "${before_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 12,
+            "y": 12,
+            "width": 10,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Memory Utilization % — AFTER YJIT",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "util_after", "stat": "Average", "visible": false } ],
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "res_after", "stat": "Average", "visible": false } ],
+                    [ { "expression": "util_after/res_after*100", "label": "Memory Utilization (%)", "stat": "Average" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "yAxis": {
+                    "left": {
+                        "label": "%",
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                "period": 60,
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 22,
+            "y": 12,
+            "width": 2,
+            "height": 5,
+            "properties": {
+                "region": "${region}",
+                "title": "Avg Memory Utilization",
+                "metrics": [
+                    [ "ECS/ContainerInsights", "MemoryUtilized", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "util", "stat": "Average", "visible": false } ],
+                    [ "ECS/ContainerInsights", "MemoryReserved", "ClusterName", "${cluster_name}", "ServiceName", "${service_name}", { "id": "res", "stat": "Average", "visible": false } ],
+                    [ { "expression": "util/res*100", "label": "Memory Utilization (%)", "stat": "Average" } ]
+                ],
+                "view": "singleValue",
+                "period": 60,
+                "start": "${after_start}",
+                "end": "${after_end}"
+            }
+        }
+    ]
+}
+
